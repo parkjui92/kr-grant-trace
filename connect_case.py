@@ -23,6 +23,21 @@ def check_agenda(agenda, archive):
         raise ValueError("국무회의 안건 불일치 또는 중복")
 
 
+def local_match(budget, case, record):
+    if record.get("schema") != "kr-sti/ntis-local@1":
+        raise ValueError("NTIS 내보내기 형식 오류")
+    if record["year"] != budget["year"] or identifier(record["grant"]) != identifier(case["grant"]):
+        raise ValueError("NTIS 연도·과제번호 불일치")
+    if record["status"] in ("not_in_export","ambiguous"):
+        return record["status"]
+    if record["status"] != "unique" or record["matches"] != 1:
+        raise ValueError("NTIS 후보 상태 확인 필요")
+    program = re.sub(r"\s*\(R&D\)$","",record["program"].strip())
+    if record["agency"] != budget["agency"] or program != budget["program"]:
+        return "metadata_differs"
+    return "metadata_match_only"
+
+
 def connect(budget, case):
     if (budget["schema"] != "kr-sti/budget@1" or not budget["sources"]
             or budget["status"] not in ("consistent","conflict","single_source")
@@ -64,12 +79,16 @@ if __name__ == "__main__":
     p.add_argument("budget",type=Path)
     p.add_argument("case",type=Path)
     p.add_argument("--archive",type=Path,help="korea-cabinet-stp/data/export/agenda_items.jsonl")
+    p.add_argument("--ntis",type=Path,help="kr-sti-data ntis match 출력 JSON")
     args = p.parse_args()
     try:
         case = json.loads(args.case.read_text(encoding="utf-8"))
         if args.archive:
             check_agenda(case["agenda"],args.archive)
-        result = connect(json.loads(args.budget.read_text(encoding="utf-8")),case)
+        budget = json.loads(args.budget.read_text(encoding="utf-8"))
+        result = connect(budget,case)
+        if args.ntis:
+            result["ntis"] = local_match(budget,case,json.loads(args.ntis.read_text(encoding="utf-8")))
         result["archive_checked"] = bool(args.archive)
         print(json.dumps(result,ensure_ascii=False,indent=2))
     except (KeyError,TypeError,AttributeError,ValueError,OSError) as e:

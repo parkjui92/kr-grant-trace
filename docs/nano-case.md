@@ -28,3 +28,14 @@ python3 connect_case.py budget-check.json examples/nano.json --archive ../korea-
 기대값은 agenda_budget=later_record, budget_grant=candidate, acknowledged=2다. attributed_papers와 attributed_amount는 미확인으로 남는다. 논문 전문은 담지 않았다. 자동 검사는 전사한 과제번호와 DOI를 대조하며, 출판사 본문 확인은 조사자가 한다.
 
 향후 배정표를 확보하면 bridge에 agency, year, program_code, account, grant, url, locator를 기록한다. 키가 모두 맞아도 원문을 검토할 후보로만 표시한다. 서로 다른 사업에서 같은 규칙을 검증한 뒤 일반화한다.
+
+## 두 번째 과제번호와 NTIS 내려받기 파일
+
+[2024년 논문의 연구비 정보](https://pubmed.ncbi.nlm.nih.gov/38580640/)에서 확인한 NRF-2017M3A7B8065394를 별도로 대조했다. [출판 논문](https://doi.org/10.1038/s41467-024-47415-0)의 사사에는 다른 지원도 함께 기재돼 있다.
+
+```bash
+python3 ../kr-sti-data/sti.py ntis match projects.csv --year 2018 --grant NRF-2017M3A7B8065394 > local-match.json
+python3 connect_case.py examples/budget.json examples/nano-second.json --ntis local-match.json
+```
+
+이 시험에 사용한 부분 내보내기 파일에서는 연도·부처·사업명·번호가 일치한 후보가 한 건이었다. 결과는 metadata_match_only다. 회계와 세부사업코드가 없어 사업비와 성과의 귀속은 여전히 보류한다. 다른 표본에서는 같은 번호가 없었다. 사용자가 가지고 있는 내려받기 파일의 범위에 따라 결과가 달라진다. 과제 파일은 공개하지 않는다.

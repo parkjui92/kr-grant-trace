@@ -46,3 +46,14 @@ class CaseTest(unittest.TestCase):
             check_agenda(a,f)
             with self.assertRaises(ValueError):
                 check_agenda(dict(a,bill_no="99"),f)
+
+    def test_local_match(self):
+        from connect_case import local_match
+        r=dict(schema="kr-sti/ntis-local@1",year=2018,grant=self.c["grant"],matches=1,
+               agency=self.b["agency"],program=self.b["program"]+"(R&D)",status="unique")
+        self.assertEqual(local_match(self.b,self.c,r),"metadata_match_only")
+        self.assertEqual(local_match(self.b,self.c,dict(r,agency="기타")),"metadata_differs")
+        with self.assertRaises(ValueError):
+            local_match(self.b,self.c,dict(r,year=2017))
+        with self.assertRaises(ValueError):
+            local_match(self.b,self.c,dict(r,grant="2017M3A7B8065394"))
