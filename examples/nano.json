@@ -1,0 +1,33 @@
+{
+  "agenda": {
+    "meeting_key": "2025-032",
+    "bill_no": "1009",
+    "held_on": "2025-07-22",
+    "submitter": "과학기술정보통신부",
+    "title": "나노기술개발촉진법시행령 전부개정령안",
+    "cabinet_result": "",
+    "url": "https://www.korea.kr/briefing/stateCouncilView.do?newsId=148952431"
+  },
+  "grant": "NRF-2015M3A7B6027970",
+  "bridge": null,
+  "papers": [
+    {
+      "doi": "10.1186/s40580-019-0206-1",
+      "year": 2019,
+      "grant": "NRF-2015M3A7B6027970",
+      "program": "Nano Material Technology Development Program",
+      "multiple_funders": true,
+      "url": "https://link.springer.com/article/10.1186/s40580-019-0206-1",
+      "locator": "Funding"
+    },
+    {
+      "doi": "10.1186/s40580-020-00229-4",
+      "year": 2020,
+      "grant": "NRF-2015M3A7B6027970",
+      "program": "Nano Material Technology Development Program",
+      "multiple_funders": true,
+      "url": "https://link.springer.com/article/10.1186/s40580-020-00229-4",
+      "locator": "Funding"
+    }
+  ]
+}

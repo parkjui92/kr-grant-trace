@@ -9,6 +9,8 @@ python3 grant_trace.py trace 2016R1A2B4014600 RS-2022-00155911 2019-0-01842 --ou
 python3 grant_trace.py summarize papers.csv --by award --credit split
 ```
 
+[과제번호가 같으면 사업 성과로 셀 수 있을까?](docs/nano-case.md) · 논문 두 편에서 확인한 지원 번호를 국무회의 기록과 예산표까지 거슬러 대조합니다.
+
 ## 언제 쓰면 좋은가 · 강점
 
 - **과제 단위 논문 목록을 만들 때**: 여러 표기의 과제번호를 한 정규형으로 묶고 논문·DOI·사사 표기를 함께 확보합니다.
